@@ -1,0 +1,721 @@
+/* ---------- Brand ---------- */
+:root {
+  --red: #9f0712;
+  --black: #000;
+  --ground: #0b0b0b; /* behind the photos while they load */
+  --grey: #555;
+  --white: #fff;
+
+  --script: "Homemade Apple", cursive;
+  --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+
+  --gutter: clamp(1.25rem, 6vw, 9rem);
+  --rule: 1rem; /* the red lines between sections */
+  --header-height: 5rem;
+  --spring: cubic-bezier(0.2, 0, 0.265, 1.55);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--ground);
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 20rem;
+  overflow-x: clip;
+  color: var(--white);
+  font: 400 1rem/1.7 var(--mono);
+}
+
+main {
+  display: grid;
+  gap: var(--rule);
+  background: var(--red);
+  border-block-end: var(--rule) solid var(--red);
+}
+
+main:focus {
+  outline: none;
+}
+
+main > * {
+  min-width: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h2,
+h3 {
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+
+/* White ring with a black edge, so it shows on every background here. */
+:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--black);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--red);
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+/* ---------- Buttons: a red block over a grey one ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  background: var(--red);
+  box-shadow: 0.45rem 0.45rem 0 var(--grey);
+  color: var(--white);
+  font: 500 1rem/1.4 var(--mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), box-shadow 0.35s var(--spring);
+}
+
+.btn:hover,
+.btn:active {
+  transform: translate(0.45rem, 0.45rem);
+  box-shadow: 0 0 0 var(--grey);
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 8px var(--black);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-height);
+  padding-inline: var(--gutter);
+}
+
+.site-header.is-scrolled {
+  background: var(--black);
+}
+
+.logo {
+  font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.125rem)/1 var(--script);
+  white-space: nowrap;
+}
+
+/* The script font's tall strokes need room above the line. */
+.logo a {
+  display: inline-block;
+  padding-block: 0.35em 0.25em;
+}
+
+.menu-open,
+.menu-close {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.menu-open {
+  margin-inline-end: -0.5rem;
+}
+
+/* Small screens: a red panel that slides in from the right. */
+.nav {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(18rem, 80vw);
+  height: 100dvh;
+  padding: 1rem 1.25rem 2rem 2rem;
+  overflow-y: auto;
+  border: 0;
+  background: var(--red);
+  color: var(--white);
+  font-size: 1.25rem;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-out, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+
+.nav:popover-open {
+  transform: none;
+}
+
+@starting-style {
+  .nav:popover-open {
+    transform: translateX(100%);
+  }
+}
+
+.nav::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.menu-close {
+  margin-inline-start: auto;
+}
+
+.nav a,
+.nav summary {
+  display: block;
+  padding-block: 0.6rem;
+  cursor: pointer;
+}
+
+.nav a:hover,
+.nav summary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.nav small {
+  font-size: 0.8em;
+}
+
+.media summary {
+  list-style: none;
+}
+
+.media summary::-webkit-details-marker {
+  display: none;
+}
+
+.media summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-inline-start: 0.6em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.2em) rotate(45deg);
+}
+
+.media[open] summary::after {
+  transform: translateY(0.05em) rotate(-135deg);
+}
+
+.media ul {
+  padding-inline-start: 1.25rem;
+  font-size: 0.9em;
+}
+
+@media (min-width: 56.3125em) {
+  .menu-open,
+  .menu-close {
+    display: none;
+  }
+
+  .nav,
+  .nav:popover-open {
+    display: block;
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    font-size: 1.125rem;
+    transform: none;
+    transition: none;
+  }
+
+  .nav > ul {
+    display: flex;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .media {
+    position: relative;
+  }
+
+  .media ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 0.5rem 1.25rem;
+    background: var(--red);
+    box-shadow: 0.45rem 0.45rem 0 var(--grey);
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Full-bleed photo sections ---------- */
+.photo {
+  position: relative;
+  background: var(--ground);
+}
+
+/* Large screens: the photo holds still while the page slides over it.
+   clip-path keeps each fixed photo inside its own section, and unlike
+   background-attachment this stays smooth and keeps a real <img>. */
+@media (min-width: 56.3125em) {
+  .photo {
+    clip-path: inset(0);
+  }
+
+  .photo picture img {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  align-items: end;
+  min-height: calc(100svh - var(--rule));
+}
+
+.hero__text {
+  position: relative;
+  padding: 6rem var(--gutter) 2.5rem;
+}
+
+.tagline {
+  margin-block-end: 1.75rem;
+  font-size: clamp(1.125rem, 0.8rem + 1vw, 2rem);
+  line-height: 1.75;
+  text-shadow: 0 1px 3px var(--black);
+}
+
+.tagline span {
+  display: block;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.5rem;
+}
+
+@media (max-width: 56.25em) {
+  .hero picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+
+/* Upright phones and tablets. Sideways, the wide photo leaves room beside her. */
+@media (max-width: 56.25em) and (max-aspect-ratio: 1) {
+  /* Darkens the foot of the photo so the text reads and her face stays clear. */
+  .hero__text {
+    padding-block-start: 7rem;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.8) 7rem);
+  }
+}
+
+@media (min-width: 56.3125em) {
+  .hero {
+    align-items: center;
+  }
+
+  .hero__text {
+    padding-block: var(--header-height);
+  }
+}
+
+/* ---------- About ---------- */
+.about {
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(2.5rem, 7vw, 7rem) var(--gutter);
+  overflow-x: clip;
+  background: var(--white);
+  color: var(--black);
+}
+
+.about__photo {
+  width: 100%;
+}
+
+.about h2 {
+  margin-block-end: 0.75rem;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: 600;
+}
+
+.about p {
+  max-width: 65ch;
+}
+
+.about p + h2 {
+  margin-block-start: 2rem;
+}
+
+@media (min-width: 56.3125em) {
+  .about {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Talks ---------- */
+.talks {
+  padding-block-end: clamp(2.5rem, 5vw, 5rem);
+  background: var(--black);
+}
+
+.talks__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.5rem;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+}
+
+.talks__head h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+  font-weight: 400;
+}
+
+/* Phones put the heading on its own line; wider screens centre it between the buttons. */
+@media (max-width: 37.5em) {
+  .talks__head h2 {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 37.5625em) {
+  .talks__head {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .talks__head h2 {
+    grid-area: 1 / 2;
+  }
+
+  .talks__head .btn {
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .talks__head .btn:last-child {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+  background: var(--red);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid var(--white);
+  border-radius: 3px;
+  background: var(--white);
+  box-shadow: 5px 5px 10px rgb(0 0 0 / 0.5);
+  color: var(--black);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-0.5rem);
+  box-shadow: 0 1.5rem 2.5rem rgb(0 0 0 / 0.5);
+}
+
+.card:focus-within:has(:focus-visible) {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+
+.card__text {
+  padding: 1rem 1rem 1.25rem;
+}
+
+.card h3 {
+  margin-block-end: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Makes the whole card clickable while the link text stays just the title. */
+.card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card h3 a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.card:hover h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 37.5em) {
+  .card img {
+    aspect-ratio: 1;
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact__panel {
+  position: relative;
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem) 2.5rem;
+  background: var(--ground);
+}
+
+.contact h2 {
+  margin-block-end: 1rem;
+  font: 400 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)/1.8 var(--script);
+}
+
+.contact-form {
+  display: grid;
+  justify-items: start;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-block-end: 1.5rem;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  border-block-end: 2px solid var(--white);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form :is(input, textarea):-webkit-autofill {
+  -webkit-text-fill-color: var(--white);
+  box-shadow: inset 0 0 0 100px var(--ground);
+}
+
+.contact-form noscript a {
+  text-decoration: underline;
+}
+
+.form-status:not(:empty) {
+  margin-block-start: 1.5rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 4px solid var(--white);
+}
+
+.form-status.is-error {
+  border-color: var(--red);
+}
+
+.trap {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 56.25em) {
+  .contact picture img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  .contact__panel {
+    padding-inline: var(--gutter);
+  }
+}
+
+@media (min-width: 56.3125em) {
+  .contact {
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    min-height: 100vh;
+    padding: calc(var(--header-height) + 1.5rem) var(--gutter) 3rem;
+  }
+
+  /* Starts below the header so it doesn't crop her hair. */
+  .contact picture img {
+    top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+  }
+
+  .contact__panel {
+    width: min(27rem, 40vw);
+    box-shadow: 0.75rem 0.75rem 0 var(--red);
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0.5rem var(--gutter) 1.5rem;
+  background: var(--red);
+}
+
+.site-footer ul {
+  display: flex;
+  flex: 0 1 22rem;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline: -0.625rem;
+}
+
+.site-footer a {
+  display: block;
+  padding: 0.625rem;
+  transition: transform 0.2s;
+}
+
+.site-footer a:hover {
+  transform: scale(1.2);
+}
+
+.to-top {
+  margin-inline-start: auto;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero__text > * {
+    animation: slide-in 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.1) backwards;
+  }
+
+  .hero__text > :last-child {
+    animation-delay: 0.15s;
+  }
+
+  /* Browsers without scroll-driven animation simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal-left,
+    .reveal-right {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    .reveal-right {
+      --from: 4rem;
+    }
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, -4rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .photo picture img {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 56.25em) {
+  .contact picture img {
+    position: static;
+    height: auto;
+  }
+}
